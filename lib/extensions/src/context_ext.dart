@@ -8,6 +8,15 @@ import '../../util/src/constant.dart';
 import '../../widgets/widgets.dart';
 
 
+/// How wide a message dialog is allowed to get.
+///
+/// AlertDialog has no maximum of its own: it takes whatever the screen offers minus its inset
+/// padding. On a phone that is fine, but on the web and desktop builds a two-sentence message
+/// stretches across a 2000px window as a single unreadable line. The cap only bites where there
+/// is room to exceed it — a narrow screen passes a tighter constraint straight through, so
+/// nothing about the phone layout changes.
+const double kMessageDialogMaxWidth = 440;
+
 extension ContextExt on BuildContext {
   MediaQueryData get mediaQuery => MediaQuery.of(this);
 
@@ -227,16 +236,19 @@ extension ContextExt on BuildContext {
       barrierDismissible: barrierDismissible,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: borderRadiusFifteen),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ErrorView(
-              title: title,
-              subtitle: description,
-              onRetry: onRetry ?? pop,
-              retryButtonLabel: retryButtonLabel,
-            )
-          ],
+        content: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: kMessageDialogMaxWidth),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ErrorView(
+                title: title,
+                subtitle: description,
+                onRetry: onRetry ?? pop,
+                retryButtonLabel: retryButtonLabel,
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -261,50 +273,53 @@ extension ContextExt on BuildContext {
       barrierDismissible: barrierDismissible,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: borderRadiusFifteen),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            // PlatformImageAsset(
-            //  imagesSuccessPath,
-            //   height: 150,
-            //   width: 150,
-            // ),
-            const Icon(Icons.check_circle,color: Colors.green,size: 100,),
-            // PlatformImageAsset(
-            //   imagesSuccessPath,
-            //   width: 150,
-            //   height: 150, // / 1.2,
-            //   color: Colors.green,
-            //   fit: BoxFit.cover,
-            // ).clipAllCorners(10),
-            verticalSpaceFive,
-            Text(
-              title,
-              style: theme.appBarTheme.titleTextStyle,
-            ),
-            Text(description ?? 'Process completed successfully',textAlign: TextAlign.center,)
-                .paddingOnly(top: 5, bottom: 15),
-            TextButton(
-              onPressed: () async {
-                pop();
-                if (onOkayTap != null) {
-                  onOkayTap();
-                }
-              },
-              style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 60),
-                  shape: const StadiumBorder(),
-                  backgroundColor: theme.primaryColor,
+        content: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: kMessageDialogMaxWidth),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // PlatformImageAsset(
+              //  imagesSuccessPath,
+              //   height: 150,
+              //   width: 150,
+              // ),
+              const Icon(Icons.check_circle,color: Colors.green,size: 100,),
+              // PlatformImageAsset(
+              //   imagesSuccessPath,
+              //   width: 150,
+              //   height: 150, // / 1.2,
+              //   color: Colors.green,
+              //   fit: BoxFit.cover,
+              // ).clipAllCorners(10),
+              verticalSpaceFive,
+              Text(
+                title,
+                style: theme.appBarTheme.titleTextStyle,
               ),
-              child: Text(
-                'OKAY',
-                style: TextStyle(
-                  color: Colors.white,
+              Text(description ?? 'Process completed successfully',textAlign: TextAlign.center,)
+                  .paddingOnly(top: 5, bottom: 15),
+              TextButton(
+                onPressed: () async {
+                  pop();
+                  if (onOkayTap != null) {
+                    onOkayTap();
+                  }
+                },
+                style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 60),
+                    shape: const StadiumBorder(),
+                    backgroundColor: theme.primaryColor,
                 ),
-              ),
-            )
-          ],
+                child: Text(
+                  'OKAY',
+                  style: TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -213,6 +213,29 @@ void main() {
     }
   });
 
+  testWidgets('its words scroll when they do not fit, and its buttons stay',
+      (t) async {
+    await show(
+        t,
+        Builder(
+            builder: (context) => TextButton(
+                onPressed: () => context.showDialogWithBooleanResult(
+                    title: 'Sure?', message: '${'It is long. ' * 200}The end.'),
+                child: const Text('open'))),
+        letters: 2);
+    await t.tap(find.text('open'));
+    await t.pumpAndSettle();
+    final words = find.textContaining('The end.');
+    expect(t.getRect(words).bottom, greaterThan(844));
+    expect(t.getRect(find.text('YES')).bottom, lessThan(844));
+    await t.drag(find.text('Sure?'), const Offset(0, -20000));
+    await t.pumpAndSettle();
+    expect(t.getRect(words).bottom, lessThan(t.getRect(find.text('YES')).top));
+    await t.tap(find.text('YES'));
+    await t.pumpAndSettle();
+    expect(words, findsNothing);
+  });
+
   testWidgets('its "no" can be read in the dark too', (t) async {
     for (final dark in [false, true]) {
       await t.pumpWidget(MaterialApp(

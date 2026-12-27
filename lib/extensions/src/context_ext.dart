@@ -338,6 +338,8 @@ extension ContextExt on BuildContext {
         bool barrierDismissible = false}) => showDialog(
       context: this,
       builder: (_) => AlertDialog(
+        // With large letters a few words can be higher than the screen.
+        scrollable: true,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
         title: Text(
           title,

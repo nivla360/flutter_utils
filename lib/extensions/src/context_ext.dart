@@ -87,6 +87,7 @@ extension ContextExt on BuildContext {
     String? title,
     Widget? bottomButton,
     double? height,
+    bool fitsContent = false,
     EdgeInsetsGeometry padding = const EdgeInsets.all(15),
     List<Widget> actions = const [],
     required Widget child,
@@ -96,6 +97,7 @@ extension ContextExt on BuildContext {
       child: CustomModal(
           title: title,
           height: height,
+          fitsContent: fitsContent,
           bottomButton: bottomButton,
           padding: padding,
           actions: actions,
@@ -314,7 +316,7 @@ extension ContextExt on BuildContext {
                 child: Text(
                   'OKAY',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: theme.primaryColor.readableLetters,
                   ),
                 ),
               )
@@ -332,7 +334,8 @@ extension ContextExt on BuildContext {
         bool depictButtonColors = true,
         Color? messageColor,
         String negativeButtonLabel = 'NO',
-        String positiveButtonLabel = 'YES'}) => showDialog(
+        String positiveButtonLabel = 'YES',
+        bool barrierDismissible = false}) => showDialog(
       context: this,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
@@ -365,7 +368,7 @@ extension ContextExt on BuildContext {
               )),
         ],
       ),
-      barrierDismissible: false,
+      barrierDismissible: barrierDismissible,
     );
 
   Future<dynamic>showNoInternetDialog(
@@ -424,7 +427,8 @@ extension ContextExt on BuildContext {
                   ),
                   child: Text(
                     shouldRetry ? 'RETRY' : 'OKAY',
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(
+                        color: theme.primaryColor.readableLetters),
                   ),
                 )
               ],

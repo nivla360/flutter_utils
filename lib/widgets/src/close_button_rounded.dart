@@ -11,7 +11,10 @@ class CloseButtonRounded extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     final isDarkMode = context.isDarkMode;
-    return InkWell(
+    return Semantics(
+      button: true,
+      label: MaterialLocalizations.of(context).closeButtonTooltip,
+      child: InkWell(
       onTap: context.pop,
       child: CircleAvatar(
         radius: 16,
@@ -20,6 +23,7 @@ class CloseButtonRounded extends StatelessWidget{
           Ionicons.close,
           color: isDarkMode ? Colors.grey : Colors.grey.shade700,
         ),
+      ),
       ),
     );
   }

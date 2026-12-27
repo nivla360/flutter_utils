@@ -155,7 +155,9 @@ class ErrorView extends StatelessWidget {
                           shape: const StadiumBorder(),
                           backgroundColor: context.theme.primaryColor),
                       child: Text(retryButtonLabel ?? 'Retry',
-                          style: const TextStyle(color: Colors.white)),
+                          style: TextStyle(
+                              color:
+                                  context.theme.primaryColor.readableLetters)),
                     )
                   ]
                 ],

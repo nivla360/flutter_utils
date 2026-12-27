@@ -10,3 +10,5 @@ export './src/custom_text_button.dart';
 export './src/flavor_banner.dart';
 export './src/parallax_carousel.dart';
 export './src/custom_card.dart';
+
+export './src/tab_listener.dart';

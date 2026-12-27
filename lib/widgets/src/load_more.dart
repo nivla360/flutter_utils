@@ -107,7 +107,7 @@ class LoadMore extends StatefulWidget {
     this.isChat = false,
     this.loadMoreBuilder,
     this.loadingMsg = 'Loading...',
-    this.errorMsg = 'An error occurred，try again',
+    this.errorMsg = 'An error occurred, try again',
     this.finishMsg = ' No more items ',
     this.animateNewItems = false,
     this.staggerDuration,
@@ -279,7 +279,9 @@ class _LoadMoreState extends State<LoadMore> {
   }
 
   _buildNoInternetError() {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      child: GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: () {
         //点击重试加载更多
@@ -297,16 +299,17 @@ class _LoadMoreState extends State<LoadMore> {
               size: 20,
             ),
             SizedBox(width: 10),
-            Text(
+            Flexible(child: Text(
               'Internet Connection Lost, Retry',
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.grey,
               ),
-            ),
+            )),
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -340,7 +343,9 @@ class _LoadMoreState extends State<LoadMore> {
 
   ///加载错误状态
   Widget _buildLoadError() {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      child: GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: () {
         //点击重试加载更多
@@ -358,16 +363,17 @@ class _LoadMoreState extends State<LoadMore> {
               size: 20,
             ),
             const SizedBox(width: 10),
-            Text(
+            Flexible(child: Text(
               widget.errorMsg,
               style: const TextStyle(
                 fontSize: 12,
                 color: Colors.grey,
               ),
-            ),
+            )),
           ],
         ),
       ),
+    ),
     );
   }
 

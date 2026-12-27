@@ -140,6 +140,9 @@ void main() {
               onTap: () {}, label: 'Give', icon: Icons.add, isLoading: true));
       expect(find.byType(Icon), findsNothing);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      await show(
+          t, CustomTextButton(onTap: () {}, label: 'Give', isLoading: true));
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
   });
 
@@ -165,6 +168,8 @@ void main() {
       await open(t, 'We begin at nine.');
       expect(t.getSize(find.byType(CustomModal)).height, lessThan(250));
       final semantics = t.ensureSemantics();
+      expect(t.getSemantics(find.bySemanticsLabel('Close')),
+          isSemantics(label: 'Close', isButton: true));
       await t.tap(find.bySemanticsLabel('Close'));
       await t.pumpAndSettle();
       expect(find.byType(CustomModal), findsNothing);

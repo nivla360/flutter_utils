@@ -354,7 +354,8 @@ extension ContextExt on BuildContext {
               negativeButtonLabel,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Colors.grey.shade700
+                // The deeper one can't be read in the dark.
+                color: isAppDarkMode ? Colors.grey : Colors.grey.shade700
               ),
             ),
           ),

@@ -208,6 +208,29 @@ void main() {
     }
   });
 
+  testWidgets('its "no" can be read in the dark too', (t) async {
+    for (final dark in [false, true]) {
+      await t.pumpWidget(MaterialApp(
+        key: ValueKey(dark),
+        theme: dark
+            ? ThemeData.dark().copyWith(
+                appBarTheme: const AppBarTheme(titleTextStyle: TextStyle()))
+            : ThemeData(
+                appBarTheme: const AppBarTheme(titleTextStyle: TextStyle())),
+        home: Builder(
+            builder: (context) => TextButton(
+                onPressed: () => context.showDialogWithBooleanResult(
+                    title: 'Sure?', message: ''),
+                child: const Text('open'))),
+      ));
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      final page = Theme.of(t.element(find.text('NO'))).colorScheme.surface;
+      expect(t.widget<Text>(find.text('NO')).style!.color!.contrastWith(page),
+          greaterThan(4.5));
+    }
+  });
+
   testWidgets('the end of a list that failed is a button, and fits large words',
       (t) async {
     loadingWidget30 = const SizedBox();

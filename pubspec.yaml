@@ -13,7 +13,7 @@ dependencies:
 
   go_router: ^14.3.0
   get_it: ^8.0.1
-  ionicons: ^0.2.2
+  ionicons_plus: ^0.2.5
   flutter_spinkit: ^5.2.0
   google_fonts: ^8.0.1
   flutter_screenutil: ^5.9.0

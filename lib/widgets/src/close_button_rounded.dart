@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_utils/extensions/extensions.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+import 'package:ionicons_plus/ionicons_plus.dart';
 
 class CloseButtonRounded extends StatelessWidget{
   final Color? bgColor;

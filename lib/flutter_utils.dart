@@ -9,7 +9,7 @@ export 'package:get_it/get_it.dart';
 export 'package:go_router/go_router.dart';
 export 'package:google_fonts/google_fonts.dart';
 export 'package:flutter_spinkit/flutter_spinkit.dart';
-export 'package:ionicons/ionicons.dart';
+export 'package:ionicons_plus/ionicons_plus.dart';
 export 'package:flutter_screenutil/flutter_screenutil.dart';
 export 'package:flutter_styled_toast/flutter_styled_toast.dart';
 

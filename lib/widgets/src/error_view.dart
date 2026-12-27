@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_utils/extensions/extensions.dart';
 import 'package:flutter_utils/util/src/constant.dart';
-import 'package:ionicons/ionicons.dart';
+import 'package:ionicons_plus/ionicons_plus.dart';
 
 import 'platform_image_asset.dart';
 

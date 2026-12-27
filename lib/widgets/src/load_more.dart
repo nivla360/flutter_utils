@@ -392,13 +392,13 @@ class _LoadMoreState extends State<LoadMore> {
             ),
           ),
           const SizedBox(width: 6),
-          Text(
+          Flexible(child: Text(
             widget.finishMsg,
             style: const TextStyle(
               fontSize: 12,
               color: Colors.grey,
             ),
-          ),
+          )),
           const SizedBox(width: 6),
           const SizedBox(
             width: 10,

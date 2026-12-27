@@ -235,26 +235,55 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('a tab is heard once, tapped or slid to', (t) async {
-    final opened = <int>[];
+  testWidgets('that there are no more fits large words', (t) async {
+    await show(
+        t,
+        LoadMore(
+            status: LoadStatus.completed,
+            initialStatus: LoadStatus.initialLoadSuccess,
+            onLoadMore: () {},
+            child: const CustomScrollView(slivers: [])),
+        letters: 2);
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    expect(find.text(' No more items '), findsOneWidget);
+  });
+
+  testWidgets('a tab is heard once, tapped or slid to, and can be opened',
+      (t) async {
+    final heard = <int>[];
+    final open = ValueNotifier(0);
     await show(
         t,
         DefaultTabController(
           length: 2,
-          child: TabListener(
-            onOpened: opened.add,
+          child: ValueListenableBuilder(
+            valueListenable: open,
+            builder: (_, tab, child) => TabListener(
+              open: tab,
+              onOpened: (tab) {
+                heard.add(tab);
+                open.value = tab;
+              },
+              child: child!,
+            ),
             child: const Column(children: [
               TabBar(tabs: [Tab(text: 'Mine'), Tab(text: 'Church')]),
               Expanded(child: TabBarView(children: [Text('a'), Text('b')])),
             ]),
           ),
         ));
-    expect(opened, isEmpty);
+    expect(heard, isEmpty);
     await t.tap(find.text('Church'));
     await t.pumpAndSettle();
-    expect(opened, [1]);
+    expect(heard, [1]);
     await t.fling(find.byType(TabBarView), const Offset(300, 0), 1000);
     await t.pumpAndSettle();
-    expect(opened, [1, 0]);
+    expect(heard, [1, 0]);
+    open.value = 1;
+    await t.pumpAndSettle();
+    expect(find.text('b'), findsOneWidget);
+    // Whoever opened it knows.
+    expect(heard, [1, 0]);
   });
 }
